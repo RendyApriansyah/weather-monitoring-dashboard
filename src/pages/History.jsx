@@ -4,6 +4,7 @@ import { getStationConfig } from '../config/stations';
 import { useTableHistory, DEFAULT_ROWS_PER_PAGE } from '../hooks/useTableHistory';
 import { formatDateTime } from '../utils/date';
 import { exportSensorDataToCSV } from '../utils/csvExporter';
+import { fetchAllPaginated } from '../utils/supabasePagination';
 import { supabase } from '../lib/supabaseClient';
 
 export default function History({ activeStation = 1 }) {
@@ -29,14 +30,15 @@ export default function History({ activeStation = 1 }) {
         const start = new Date(`${startDate}T00:00:00`).toISOString();
         const end = new Date(`${endDate}T23:59:59`).toISOString();
 
-        const { data, error } = await supabase
-          .from(tableName)
-          .select('*')
-          .gte('created_at', start)
-          .lte('created_at', end)
-          .order('created_at', { ascending: true });
+        const data = await fetchAllPaginated((includeCount) =>
+          supabase
+            .from(tableName)
+            .select('*', includeCount ? { count: 'exact' } : undefined)
+            .gte('created_at', start)
+            .lte('created_at', end)
+            .order('created_at', { ascending: true })
+        );
 
-        if (error) throw error;
         if (!data || data.length === 0) {
           alert('No data recorded for the selected date range.');
           return;

@@ -146,13 +146,21 @@ export default function Dashboard({ activeStation = 1 }) {
             <option value={1}>Last 24 Hours</option>
             <option value={7}>Last 7 Days</option>
             <option value={30}>Last 30 Days</option>
+            <option value={90}>Last 90 Days</option>
+            <option value={160}>Last 160 Days</option>
+            <option value={365}>Last 365 Days</option>
+            <option value={0}>All Time</option>
           </select>
         </div>
         <div className="d-none d-md-block btn-group shadow-sm">
           {[
             { val: 1, label: '24 Hours' },
             { val: 7, label: '7 Days' },
-            { val: 30, label: '30 Days' }
+            { val: 30, label: '30 Days' },
+            { val: 90, label: '90 Days' },
+            { val: 160, label: '160 Days' },
+            { val: 365, label: '365 Days' },
+            { val: 0, label: 'All Time' }
           ].map(({ val, label }) => (
             <button
               key={val}
